@@ -79,7 +79,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
         <div class="target-row"><span class="caption">Target humidity</span><div class="stepper">
           <button ?disabled=${unavailable||target===undefined||target<=min} @click=${()=>target!==undefined&&this._setHumidity(target-step)}>−</button>
           <strong>${target===undefined?"–":`${this._fmt(target)}%`}</strong>
-          <button ?disabled=${unavailable||target===undefined||target>=max} @click=${()=>target!==undefined&&this._setHumidity(target+step}>+</button>
+          <button ?disabled=${unavailable||target===undefined||target>=max} @click=${()=>target!==undefined&&this._setHumidity(target+step)}>+</button>
         </div></div>
         ${modes.length?html`<div class="modes">${modes.map(mode=>html`<button class=${a.mode===mode?"selected":""} ?disabled=${unavailable} @click=${()=>this._mode(mode)}>${mode.replace(/[_-]+/g," ")}</button>`)}</div>`:nothing}
         ${fan?html`<div class="aux"><ha-icon icon="mdi:fan"></ha-icon><span>Fan</span><button @click=${()=>this._fanStep(-1)}>−</button><strong>${fan.label}</strong><button @click=${()=>this._fanStep(1)}>+</button></div>`:nothing}
