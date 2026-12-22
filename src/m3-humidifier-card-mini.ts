@@ -80,7 +80,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
       <div class="card-inner inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};color:${c.text_color?resolveThemeColor(c.text_color):"var(--primary-text-color)"};--secondary-text-color:${c.secondary_text_color?resolveThemeColor(c.secondary_text_color):"var(--secondary-text-color)"};${fill?`background:${fill};`:c.card_background?`background:${resolveThemeColor(c.card_background)};`:""}`}>
         <div class="top"><div class="identity" @click=${()=>openEntityDetail(this,c.entity)}>
           <div class="icon ${active?"active":""}"><ha-icon icon=${c.icon??"mdi:air-humidifier"}></ha-icon></div>
-          <div class="labels"><div class="name">${name}</div><div class="status">${unavailable?"Unavailable":active?(current!==undefined?`Humidity ${this._fmt(current)}%`:"On"):"Off"}</div></div>
+          <div class="labels"><div class="name">${name}</div><div class="status">${unavailable ? "Unavailable" : [current !== undefined ? `${this._fmt(current)}%` : undefined, active ? "On" : "Off"].filter(Boolean).join(" · ")}</div></div>
         </div><button class="power ${active?"active":""}" ?disabled=${unavailable} aria-label="Toggle humidifier" @click=${this._toggle}><ha-icon icon="mdi:power"></ha-icon></button></div>
         <div class="target-row"><div class="stepper">
           <button ?disabled=${unavailable||target===undefined||target<=min} @click=${()=>target!==undefined&&this._setHumidity(target-step)}>−</button>
