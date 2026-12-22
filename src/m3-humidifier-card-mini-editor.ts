@@ -35,7 +35,6 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
     const labels: Record<string, TranslationKey> = {
       entity: "editor_entity",
       name: "editor_name",
-      temperature_sensor: "Temperature sensor",
       icon: "editor_icon",
       fan_entity: "editor_humidifier_fan_entity",
       tank_entity: "editor_humidifier_tank_entity",
@@ -47,6 +46,7 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
       animation: "editor_progress_animation",
       radius: "editor_radius",
     };
+    if (schema.name === "temperature_sensor") return "Temperature sensor";
     const key = labels[schema.name];
     return key ? this._t(key) : schema.name;
   };
