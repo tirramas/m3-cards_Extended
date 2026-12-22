@@ -217,8 +217,8 @@ card links to its own page with the full documentation.
 | [Popup](cards/popup-card.md) | `m3-popup-card` | Other cards in a bottom sheet, opened by a URL hash — in place of a Bubble Card pop-up |
 | [Room](cards/room-card.md) | `m3-room-card` | One card per area: every device type it finds, climate readings and presence |
 | [Humidifier](cards/humidifier-card.md) | `m3-humidifier-card` | Target humidity, mode, fan speed and extras — and it need not be a humidifier entity |
-| [Appliance](cards/appliance-card.md) | `m3-appliance-card` | Any appliance: status, progress, sliders, programme pills, action buttons and chips |
 | [Humidifier Mini](cards/humidifier-card-mini.md) | `m3-humidifier-card-mini` | Compact humidifier controls with target humidity, modes and optional fan and tank readings |
+| [Appliance](cards/appliance-card.md) | `m3-appliance-card` | Any appliance: status, progress, sliders, programme pills, action buttons and chips |
 | [Calendar](cards/calendar-card.md) | `m3-calendar-card` | Agenda and month grid for any number of calendars |
 | [Vacuum](cards/vacuum-card.md) | `m3-vacuum-card` | A robot vacuum: state, battery, start/pause and suction, with every companion entity found on the device |
 | [Vacuum maintenance](cards/vacuum-maintenance-card.md) | `m3-vacuum-maintenance-card` | What is wearing out on a robot vacuum, what its dock can be told to do, and what it has done so far |
@@ -614,13 +614,13 @@ One card per area: every device type it finds, climate readings and presence →
 
 Target humidity, mode, fan speed and extras — and it need not be a humidifier entity → [Documentation](cards/humidifier-card.md)
 
-### M3 Appliance Card
-
-Any appliance: status, progress, sliders, programme pills, action buttons and chips → [Documentation](cards/appliance-card.md)
-
 ### M3 Humidifier Card Mini
 
 Compact humidifier controls with target humidity, modes and optional fan and tank readings → [Documentation](cards/humidifier-card-mini.md)
+
+### M3 Appliance Card
+
+Any appliance: status, progress, sliders, programme pills, action buttons and chips → [Documentation](cards/appliance-card.md)
 
 ### M3 Calendar Card
 

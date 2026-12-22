@@ -1,7 +1,7 @@
 import { LitElement, html, css, nothing, type PropertyValues } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LovelaceCard, LovelaceCardEditor, LovelaceGridOptions, M3HumidifierCardMiniConfig } from "./types";
-import { DEFAULT_HUMIDIFIER_RADIUS, resolveCornerRadius } from "./const";
+import { CARD_VERSION, DEFAULT_HUMIDIFIER_RADIUS, resolveCornerRadius } from "./const";
 import { glassCardStyles, glassCardClass, renderMissingEntity } from "./shared/glass-card";
 import { resolveThemeColor, tintOn } from "./shared/color-config";
 import { formatNumber } from "./shared/formatting";
@@ -10,6 +10,12 @@ import { shouldAnimate } from "./shared/animation";
 import { localizeConfigError } from "./localize";
 import { openEntityDetail } from "./shared/entity-detail";
 import { TemplatedCard } from "./shared/templated-card";
+
+console.info(
+  `%c M3-HUMIDIFIER-CARD-MINI %c v${CARD_VERSION} `,
+  "color: #222; background: #5dcaa5; font-weight: 700; border-radius: 4px 0 0 4px;",
+  "color: #5dcaa5; background: #222; font-weight: 700; border-radius: 0 4px 4px 0;",
+);
 
 @customElement("m3-humidifier-card-mini")
 export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements LovelaceCard {

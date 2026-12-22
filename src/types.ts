@@ -3861,7 +3861,7 @@ export interface HumidifierChipConfig {
 /** The blocks the card can draw, in the order they should appear. */
 export type HumidifierBlock = "slider" | "modes" | "fan" | "chips";
 
-export interface M3HumidifierCardMiniConfig extends Omit<M3HumidifierCardConfig, "type"> { type: string; }
+export interface M3HumidifierCardMiniConfig extends Omit<M3HumidifierCardConfig, "type">, DetailModeConfig { type: string; }
 
 export interface M3HumidifierCardConfig extends StateShapeConfig, Omit<CardFoldConfig, "animation"> {
   type: string;
