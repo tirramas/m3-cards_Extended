@@ -3262,6 +3262,7 @@ export type M3CardConfig =
   | M3DetailCardConfig
   | M3ClimateCardConfig
   | M3ClimateCardMiniConfig
+  | M3HumidifierCardMiniConfig
   | M3ButtonCardConfig
   | M3ProgressCardConfig
   | M3EnergyCardConfig
