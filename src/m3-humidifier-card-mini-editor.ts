@@ -21,7 +21,7 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
   {name:"radius",selector:{number:{min:0,max:64,step:1,mode:"box"}}},
   {name:"animation",selector:{select:{mode:"dropdown",options:[{value:"auto",label:"Automatic"},{value:"on",label:"On"},{value:"off",label:"Off"}]}}}
  ];}
- protected render(){if(!this.hass||!this._config)return nothing;return html`<ha-form .hass=${this.hass} .data=${this._config} .schema=${this._schema()} .computeLabel=${(s:SchemaEntry)=>s.name.replace(/_/g," ").replace(/^./,c=>c.toUpperCase())} @value-changed=${(e:CustomEvent)=>{this._config={...this._config,...e.detail.value};fireEvent(this,"config-changed",{config:this._config});}}></ha-form>`;}
+ protected render(){const config=this._config;if(!this.hass||!config)return nothing;return html`<ha-form .hass=${this.hass} .data=${config} .schema=${this._schema()} .computeLabel=${(s:SchemaEntry)=>s.name.replace(/_/g," ").replace(/^./,c=>c.toUpperCase())} @value-changed=${(e:CustomEvent)=>{this._config={...config,...e.detail.value};fireEvent(this,"config-changed",{config:this._config});}}></ha-form>`;}
  static styles=css`:host{display:block}ha-form{display:block}`;
 }
 declare global{interface HTMLElementTagNameMap{"m3-humidifier-card-mini-editor":M3HumidifierCardMiniEditor;}}
