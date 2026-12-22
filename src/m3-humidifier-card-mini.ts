@@ -22,6 +22,8 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
   @property({ attribute: false }) public hass?: HomeAssistant;
   @state() private _config?: M3HumidifierCardMiniConfig;
   @state() private _draft?: number;
+  @state() private _editing = false;
+  private _editCancelled = false;
 
   public static getStubConfig(hass: HomeAssistant): M3HumidifierCardMiniConfig {
     const entity = Object.keys(hass.states ?? {}).find((id) => id.startsWith("humidifier."));
@@ -52,6 +54,19 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
     const max=this._config?.max_humidity??e?.attributes?.max_humidity??100; const step=this._config?.humidity_step??1;
     const next=Math.min(max,Math.max(min,Math.round(value/step)*step)); this._draft=next;
     this._call("humidifier","set_humidity",{humidity:next});
+  }
+  private _commitTyped(text: string): void {
+    this._editing = false;
+    const value = Number.parseFloat(text.replace(",", "."));
+    if (!Number.isFinite(value)) return;
+    this._setHumidity(value);
+  }
+  protected updated(changed: PropertyValues): void {
+    super.updated?.(changed);
+    if (changed.has("_editing") && this._editing) {
+      const input = this.renderRoot.querySelector<HTMLInputElement>(".target-input");
+      input?.focus(); input?.select();
+    }
   }
   private _toggle() { const e=this._state(this._config?.entity); if(!e||e.state==="unavailable"||e.state==="unknown")return; this._call("humidifier",e.state==="off"?"turn_on":"turn_off"); }
   private _mode(mode:string) { this._call("humidifier","set_mode",{mode}); }
@@ -84,7 +99,9 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
         </div><button class="power ${active?"active":""}" ?disabled=${unavailable} aria-label="Toggle humidifier" @click=${this._toggle}><ha-icon icon="mdi:power"></ha-icon></button></div>
         <div class="target-row"><div class="stepper">
           <button ?disabled=${unavailable||target===undefined||target<=min} @click=${()=>target!==undefined&&this._setHumidity(target-step)}>−</button>
-          <strong>${target===undefined?"–":`${this._fmt(target)}%`}</strong>
+          <div class="target-value" role="button" tabindex="0" aria-label="Target humidity" @click=${() => { if (!unavailable && target !== undefined) { this._editCancelled = false; this._editing = true; } }} @keydown=${(e: KeyboardEvent) => { if ((e.key === "Enter" || e.key === " ") && !unavailable && target !== undefined) { e.preventDefault(); this._editCancelled = false; this._editing = true; } }}>
+            ${this._editing && target !== undefined ? html`<input class="target-input" type="text" inputmode="decimal" enterkeyhint="done" aria-label="Target humidity" .value=${this._fmt(target)} @click=${(e: Event) => e.stopPropagation()} @keydown=${(e: KeyboardEvent) => { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); } else if (e.key === "Escape") { e.preventDefault(); this._editCancelled = true; this._editing = false; } }} @blur=${(e: FocusEvent) => { if (this._editCancelled) { this._editCancelled = false; return; } this._commitTyped((e.target as HTMLInputElement).value); }} />` : html`<strong>${target===undefined?"–":`${this._fmt(target)}%`}</strong>`}
+          </div>
           <button ?disabled=${unavailable||target===undefined||target>=max} @click=${()=>target!==undefined&&this._setHumidity(target+step)}>+</button>
         </div></div>
         ${modes.length?html`<div class="modes">${modes.map(mode=>html`<button class=${a.mode===mode?"selected":""} ?disabled=${unavailable} @click=${()=>this._mode(mode)}>${mode.replace(/[_-]+/g," ")}</button>`)}</div>`:nothing}
@@ -101,7 +118,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
     .labels{min-width:0;display:flex;flex-direction:column;gap:2px}.name{font-size:16px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--primary-text-color)}.status,.caption{font-size:13px;line-height:1.2;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--primary-text-color)}
     button{font:inherit;border:0;cursor:pointer;color:inherit;background:rgba(127,127,127,.12);border-radius:12px;min-width:30px;min-height:30px}button:disabled{opacity:.35;cursor:default}
     .power{width:40px;height:40px;border:0;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:0;background:var(--m3-power-inactive-bg,var(--ha-card-background,var(--card-background-color)));color:var(--m3-power-inactive-color,var(--primary-text-color));cursor:pointer;flex:none;transition:all .35s cubic-bezier(.2,0,0,1)}.power.active{border-radius:50%;background:var(--m3-power-active-bg,var(--m3-humidifier-accent));color:var(--m3-power-active-color,white)}.power ha-icon{--mdc-icon-size:18px}
-    .target-row{margin-top:auto}.stepper{display:flex;align-items:stretch;gap:2px;width:100%;height:40px;flex:none}.stepper button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;border:0;border-radius:8px;font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:background .35s cubic-bezier(.2,0,0,1),border-radius .35s cubic-bezier(.2,0,0,1),transform .2s cubic-bezier(.34,1.56,.64,1)}.stepper button:active{transform:scale(.88)}.stepper button:first-child{border-radius:20px 8px 8px 20px;background:var(--m3-minus-bg,color-mix(in srgb,var(--primary-text-color) 8%,var(--ha-card-background,var(--card-background-color))))}.stepper button:last-child{border-radius:8px 20px 20px 8px;background:var(--m3-plus-bg,color-mix(in srgb,var(--primary-text-color) 8%,var(--ha-card-background,var(--card-background-color))))}.stepper strong{display:flex;align-items:center;justify-content:center;flex:1.3;min-width:0;height:40px;border-radius:8px;background:color-mix(in srgb,var(--primary-text-color) 4%,var(--ha-card-background,var(--card-background-color)));font-size:16px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+    .target-row{margin-top:auto}.stepper{display:flex;align-items:stretch;gap:2px;width:100%;height:40px;flex:none}.stepper button{flex:1;min-width:0;height:40px;min-height:40px;padding:0;border:0;border-radius:8px;font-size:18px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:background .35s cubic-bezier(.2,0,0,1),border-radius .35s cubic-bezier(.2,0,0,1),transform .2s cubic-bezier(.34,1.56,.64,1)}.stepper button:active{transform:scale(.88)}.stepper button:first-child{border-radius:20px 8px 8px 20px;background:var(--m3-minus-bg,color-mix(in srgb,var(--primary-text-color) 8%,var(--ha-card-background,var(--card-background-color))))}.stepper button:last-child{border-radius:8px 20px 20px 8px;background:var(--m3-plus-bg,color-mix(in srgb,var(--primary-text-color) 8%,var(--ha-card-background,var(--card-background-color))))}.target-value{display:flex;align-items:center;justify-content:center;flex:1.3;min-width:0;height:40px;border-radius:8px;background:color-mix(in srgb,var(--primary-text-color) 4%,var(--ha-card-background,var(--card-background-color)));cursor:text}.target-value strong{font-size:16px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}.target-input{box-sizing:border-box;width:100%;height:100%;min-width:0;padding:0 4px;border:0;outline:0;background:transparent;color:inherit;text-align:center;font:700 16px/1 inherit;font-variant-numeric:tabular-nums}.target-value:focus-visible{outline:2px solid var(--primary-color);outline-offset:2px}
     .modes{display:flex;gap:5px;flex-wrap:wrap}.modes button{padding:5px 9px;font-size:11px;text-transform:capitalize}.modes button.selected{background:color-mix(in srgb,var(--m3-humidifier-accent) 19%,transparent);color:var(--m3-humidifier-accent);font-weight:650}
     .aux{gap:7px;font-size:12px;min-height:30px}.aux ha-icon{--mdc-icon-size:17px;opacity:.7}.aux span{flex:1;opacity:.75}.aux strong{font-weight:650}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:5px;padding:5px 8px;font-size:11px;max-width:100%}.chip strong{font-weight:650}
     .unavailable .inner{opacity:.72}.no-animations *{transition:none!important}@container(max-height:150px){.top{gap:10px}.icon{width:32px;height:32px;border-radius:50%}.icon ha-icon{--mdc-icon-size:16px}}@container(max-width:250px){.inner{padding:var(--m3-group-padding,12px 10px);gap:10px}.name{font-size:16px}.modes button{padding:4px 6px}}
