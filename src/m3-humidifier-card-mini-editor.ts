@@ -44,10 +44,6 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
       glass_background: "editor_glass_background",
       active_fill: "editor_mini_active_fill",
       animation: "editor_progress_animation",
-      accent_color: "editor_accent_color",
-      text_color: "editor_text_color",
-      secondary_text_color: "editor_secondary_text_color",
-      card_background: "editor_card_background",
       radius: "editor_radius",
     };
     const key = labels[schema.name];
