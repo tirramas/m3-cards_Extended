@@ -71,7 +71,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
     const tankN=tank?this._num(tank.state):undefined,min=c.min_humidity??a.min_humidity??0,max=c.max_humidity??a.max_humidity??100,step=c.humidity_step??1;
     const chips=[...(c.controls??[]).map(x=>({...x,readonly:false})),...(c.sensors??[]).map(x=>({...x,readonly:true}))];
     return html`<ha-card style=${`border-radius:${radius};--m3-humidifier-accent:${accent};`} class=${unavailable?"unavailable":""}>
-      <div class="inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};${fill?`background:${fill};`:""}`}>
+      <div class="inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};color:${c.text_color?resolveThemeColor(c.text_color):"var(--primary-text-color)"};--secondary-text-color:${c.secondary_text_color?resolveThemeColor(c.secondary_text_color):"var(--secondary-text-color)"};${fill?`background:${fill};`:c.card_background?`background:${resolveThemeColor(c.card_background)};`:""}`}>
         <div class="top"><div class="identity" @click=${()=>openEntityDetail(this,c.entity)}>
           <div class="icon ${active?"active":""}"><ha-icon icon=${c.icon??"mdi:air-humidifier"}></ha-icon></div>
           <div class="labels"><div class="name">${name}</div><div class="status">${unavailable?"Unavailable":active?(current!==undefined?`Humidity ${this._fmt(current)}%`:"On"):"Off"}</div></div>
