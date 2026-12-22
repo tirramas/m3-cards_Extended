@@ -77,12 +77,12 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
     const tankN=tank?this._num(tank.state):undefined,min=c.min_humidity??a.min_humidity??0,max=c.max_humidity??a.max_humidity??100,step=c.humidity_step??1;
     const chips=[...(c.controls??[]).map(x=>({...x,readonly:false})),...(c.sensors??[]).map(x=>({...x,readonly:true}))];
     return html`<ha-card style=${`border-radius:${radius};--m3-humidifier-accent:${accent};`} class=${unavailable?"unavailable":""}>
-      <div class="inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};color:${c.text_color?resolveThemeColor(c.text_color):"var(--primary-text-color)"};--secondary-text-color:${c.secondary_text_color?resolveThemeColor(c.secondary_text_color):"var(--secondary-text-color)"};${fill?`background:${fill};`:c.card_background?`background:${resolveThemeColor(c.card_background)};`:""}`}>
+      <div class="card-inner inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};color:${c.text_color?resolveThemeColor(c.text_color):"var(--primary-text-color)"};--secondary-text-color:${c.secondary_text_color?resolveThemeColor(c.secondary_text_color):"var(--secondary-text-color)"};${fill?`background:${fill};`:c.card_background?`background:${resolveThemeColor(c.card_background)};`:""}`}>
         <div class="top"><div class="identity" @click=${()=>openEntityDetail(this,c.entity)}>
           <div class="icon ${active?"active":""}"><ha-icon icon=${c.icon??"mdi:air-humidifier"}></ha-icon></div>
           <div class="labels"><div class="name">${name}</div><div class="status">${unavailable?"Unavailable":active?(current!==undefined?`Humidity ${this._fmt(current)}%`:"On"):"Off"}</div></div>
         </div><button class="power ${active?"active":""}" ?disabled=${unavailable} aria-label="Toggle humidifier" @click=${this._toggle}><ha-icon icon="mdi:power"></ha-icon></button></div>
-        <div class="target-row"><span class="caption">Target humidity</span><div class="stepper">
+        <div class="target-row"><div class="stepper">
           <button ?disabled=${unavailable||target===undefined||target<=min} @click=${()=>target!==undefined&&this._setHumidity(target-step)}>−</button>
           <strong>${target===undefined?"–":`${this._fmt(target)}%`}</strong>
           <button ?disabled=${unavailable||target===undefined||target>=max} @click=${()=>target!==undefined&&this._setHumidity(target+step)}>+</button>
@@ -95,13 +95,13 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
   }
   static styles=[glassCardStyles,css`
     :host{display:block;min-width:0}ha-card{height:100%;overflow:hidden;container-type:inline-size}
-    .inner{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--ha-card-background,var(--card-background-color));color:var(--primary-text-color);height:100%;transition:background .3s ease,border-radius .3s ease}
+    .inner{box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;color:var(--primary-text-color);height:100%;transition:background .3s ease,border-radius .3s ease}
     .top,.identity,.target-row,.stepper,.aux{display:flex;align-items:center}.top{justify-content:space-between;gap:8px}.identity{gap:10px;min-width:0;cursor:pointer;flex:1}
     .icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(127,127,127,.13);color:var(--secondary-text-color);flex:none}.icon.active{background:color-mix(in srgb,var(--m3-humidifier-accent) 20%,transparent);color:var(--m3-humidifier-accent)}.icon ha-icon{--mdc-icon-size:23px}
     .labels{min-width:0}.name{font-size:15px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status,.caption{font-size:12px;opacity:.68}
     button{font:inherit;border:0;cursor:pointer;color:inherit;background:rgba(127,127,127,.12);border-radius:12px;min-width:30px;min-height:30px}button:disabled{opacity:.35;cursor:default}
     .power{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}.power.active{background:var(--m3-humidifier-accent);color:white}
-    .target-row{justify-content:space-between;gap:8px}.stepper{gap:8px}.stepper strong{font-size:18px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+    .target-row{margin-top:auto}.stepper{gap:2px;width:100%;height:40px}.stepper button{flex:1;min-width:0;border-radius:8px}.stepper button:first-child{border-radius:20px 8px 8px 20px}.stepper button:last-child{border-radius:8px 20px 20px 8px}.stepper strong{flex:1.3;min-width:0;border-radius:8px;background:color-mix(in srgb,var(--primary-text-color) 4%,var(--ha-card-background,var(--card-background-color)));font-size:16px}.stepper strong{font-size:18px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
     .modes{display:flex;gap:5px;flex-wrap:wrap}.modes button{padding:5px 9px;font-size:11px;text-transform:capitalize}.modes button.selected{background:color-mix(in srgb,var(--m3-humidifier-accent) 19%,transparent);color:var(--m3-humidifier-accent);font-weight:650}
     .aux{gap:7px;font-size:12px;min-height:30px}.aux ha-icon{--mdc-icon-size:17px;opacity:.7}.aux span{flex:1;opacity:.75}.aux strong{font-weight:650}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{display:flex;align-items:center;gap:5px;padding:5px 8px;font-size:11px;max-width:100%}.chip strong{font-weight:650}
     .unavailable .inner{opacity:.72}.no-animations *{transition:none!important}@container(max-width:250px){.inner{padding:9px;gap:7px}.icon{width:34px;height:34px}.name{font-size:13px}.modes button{padding:4px 6px}}
