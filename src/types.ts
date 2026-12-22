@@ -3877,6 +3877,9 @@ export interface M3HumidifierCardConfig extends StateShapeConfig, Omit<CardFoldC
   /** Overrides the device_class, which decides wording and the default icon. */
   device_kind?: "humidifier" | "dehumidifier";
 
+  /** Optional room temperature sensor shown in the status line. */
+  temperature_sensor?: string;
+
   /** Where the readings come from when `entity` does not carry them. */
   current_entity?: string;
   target_entity?: string;

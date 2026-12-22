@@ -41,7 +41,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
   public getGridOptions(): LovelaceGridOptions { return { columns: 6, rows: "auto", min_columns: 3, min_rows: 2 }; }
   protected shouldUpdate(changed: PropertyValues): boolean {
     const c = this._config;
-    return hassChangeMatters(changed, this.hass, [c?.entity,c?.fan_entity,c?.tank_entity,...(c?.controls??[]).map(x=>x.entity),...(c?.sensors??[]).map(x=>x.entity)]);
+    return hassChangeMatters(changed, this.hass, [c?.entity,c?.temperature_sensor,c?.fan_entity,c?.tank_entity,...(c?.controls??[]).map(x=>x.entity),...(c?.sensors??[]).map(x=>x.entity)]);
   }
   private _state(id?: string) { return id ? this.hass?.states[id] : undefined; }
   private _num(v: unknown): number | undefined { const n=typeof v==="number"?v:Number.parseFloat(String(v??"")); return Number.isFinite(n)?n:undefined; }
@@ -70,7 +70,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
   protected render() {
     const c=this._config;if(!c||!this.hass)return nothing;const e=this._state(c.entity);if(!e)return renderMissingEntity(c.entity);
     const a=e.attributes??{},unavailable=e.state==="unavailable"||e.state==="unknown",active=!unavailable&&e.state!=="off";
-    const current=this._num(a.current_humidity),target=this._draft??this._num(a.humidity),modes=(a.available_modes as string[]|undefined)??[];
+    const current=this._num(a.current_humidity),temperatureState=this._state(c.temperature_sensor),currentTemperature=this._num(temperatureState?.state)??this._num(a.current_temperature),temperatureUnit=temperatureState?.attributes?.unit_of_measurement??this.hass.config?.unit_system?.temperature??"°C",target=this._draft??this._num(a.humidity),modes=(a.available_modes as string[]|undefined)??[];
     const accent=resolveThemeColor(c.accent_color??"#4b9bd8"),radius=resolveCornerRadius(c.radius??DEFAULT_HUMIDIFIER_RADIUS,c.corners);
     const fill=c.active_fill&&active?tintOn(this,accent,undefined,12):undefined,anim=shouldAnimate(c.animation)?"":"no-animations";
     const name=c.name??a.friendly_name??c.entity,fan=this._fanInfo(),tank=this._state(c.tank_entity);
@@ -80,7 +80,7 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
       <div class="card-inner inner ${glassCardClass(c.glass_background)} ${anim}" style=${`border-radius:${radius};color:${c.text_color?resolveThemeColor(c.text_color):"var(--primary-text-color)"};--secondary-text-color:${c.secondary_text_color?resolveThemeColor(c.secondary_text_color):"var(--secondary-text-color)"};${fill?`background:${fill};`:c.card_background?`background:${resolveThemeColor(c.card_background)};`:""}`}>
         <div class="top"><div class="identity" @click=${()=>openEntityDetail(this,c.entity)}>
           <div class="icon ${active?"active":""}"><ha-icon icon=${c.icon??"mdi:air-humidifier"}></ha-icon></div>
-          <div class="labels"><div class="name">${name}</div><div class="status">${unavailable ? "Unavailable" : [current !== undefined ? `${this._fmt(current)}%` : undefined, active ? "On" : "Off"].filter(Boolean).join(" · ")}</div></div>
+          <div class="labels"><div class="name">${name}</div><div class="status">${unavailable ? "Unavailable" : [currentTemperature !== undefined ? `${this._fmt(currentTemperature)} ${temperatureUnit}` : undefined, current !== undefined ? `${this._fmt(current)}%` : undefined, active ? "On" : "Off"].filter(Boolean).join(" · ")}</div></div>
         </div><button class="power ${active?"active":""}" ?disabled=${unavailable} aria-label="Toggle humidifier" @click=${this._toggle}><ha-icon icon="mdi:power"></ha-icon></button></div>
         <div class="target-row"><div class="stepper">
           <button ?disabled=${unavailable||target===undefined||target<=min} @click=${()=>target!==undefined&&this._setHumidity(target-step)}>−</button>

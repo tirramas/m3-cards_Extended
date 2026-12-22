@@ -35,6 +35,7 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
     const labels: Record<string, TranslationKey> = {
       entity: "editor_entity",
       name: "editor_name",
+      temperature_sensor: "Temperature sensor",
       icon: "editor_icon",
       fan_entity: "editor_humidifier_fan_entity",
       tank_entity: "editor_humidifier_tank_entity",
@@ -77,6 +78,17 @@ export class M3HumidifierCardMiniEditor extends LitElement implements LovelaceCa
                 { name: "icon", selector: { icon: {} } },
               ],
             )}
+          </div>
+        </ha-expansion-panel>
+
+        <ha-expansion-panel outlined .header="Readings">
+          <ha-icon slot="leading-icon" icon="mdi:thermometer"></ha-icon>
+          <div class="panel-content">
+            ${form(
+              { temperature_sensor: c.temperature_sensor ?? "" },
+              [{ name: "temperature_sensor", selector: { entity: { domain: "sensor", device_class: "temperature" } } }],
+            )}
+            <div class="hint">If no sensor is selected, the card uses the humidifier's current_temperature attribute when available.</div>
           </div>
         </ha-expansion-panel>
 
