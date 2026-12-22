@@ -110,7 +110,7 @@ const windowWithCards = window as unknown as {
 windowWithCards.customCards = windowWithCards.customCards || [];
 windowWithCards.customCards.push({
   type: "m3-humidifier-card-mini",
-  name: "M3 Humidifier Card Mini",
+  name: "M3 Extended Humidifier Card Mini",
   description: "Compact humidifier controls for Home Assistant humidifier entities.",
   preview: true,
   documentationURL: "https://github.com/tirramas/m3-cards_Extended",
