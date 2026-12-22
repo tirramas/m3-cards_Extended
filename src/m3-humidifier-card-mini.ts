@@ -102,3 +102,16 @@ export class M3HumidifierCardMini extends TemplatedCard(LitElement) implements L
   `];
 }
 declare global { interface HTMLElementTagNameMap { "m3-humidifier-card-mini": M3HumidifierCardMini; } }
+
+
+const windowWithCards = window as unknown as {
+  customCards: Array<Record<string, unknown>>;
+};
+windowWithCards.customCards = windowWithCards.customCards || [];
+windowWithCards.customCards.push({
+  type: "m3-humidifier-card-mini",
+  name: "M3 Humidifier Card Mini",
+  description: "Compact humidifier controls for Home Assistant humidifier entities.",
+  preview: true,
+  documentationURL: "https://github.com/tirramas/m3-cards_Extended",
+});
