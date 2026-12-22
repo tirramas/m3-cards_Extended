@@ -1,8 +1,15 @@
 name: Release
 
 on:
-  release:
-    types: [published]
+  push:
+    branches:
+      - feature/humidifier-card-mini
+    paths:
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.*"
+      - ".github/workflows/release.yml"
   workflow_dispatch:
 
 jobs:
@@ -23,21 +30,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Type-check
+      - name: Type-check and lint
         run: npm run lint
 
       - name: Build
         run: npm run build
 
-      - name: Attach build artifact to release
-        if: github.event_name == 'release'
+      - name: Publish mini humidifier release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: mini-humidifier-${{ github.run_number }}
+          name: Mini Humidifier v0.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
           files: dist/m3-cards.js
-
-      - name: Upload workflow artifact
-        if: github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
-        with:
-          name: m3-cards
-          path: dist/m3-cards.js
