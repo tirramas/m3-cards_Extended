@@ -1,5 +1,6 @@
 // German descriptions for the card picker; English is the fallback in each card.
 export const germanCardDescriptions = new Map<string, string>([
+  ["m3-notification-card", "Zeigt persistente Home-Assistant-Benachrichtigungen mit Titel, Nachricht und Datum an. Einzelne Meldungen können ausgeblendet werden."],
   ["m3-aquarium-card", "Eine Material-3-Spezialkarte für Aquarien: Wasserwerte, Beleuchtung und Geräte in einer Kachel."],
   ["m3-battery-card", "Eine Material-3-Übersicht aller Batteriestände mit automatischer Erkennung, Schwellwert-Farben und Sortierung."],
   ["m3-button-card", "Eine Material-3-inspirierte Button-Karte für beliebige Entities (Buttons, Schalter, Lichter, Szenen, ...)."],

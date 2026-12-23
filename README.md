@@ -9,7 +9,7 @@
 Material 3–inspired, native Lovelace cards for Home Assistant — built with
 TypeScript + [Lit](https://lit.dev), **without** any dependency on
 `button-card`, `card-mod`, `mod-card`, or `stack-in-card`. A single bundle
-(`m3-cards.js`) registers **69 cards**, all sharing one design language.
+(`m3-cards.js`) registers **70 cards**, all sharing one design language.
 
 **Try it live:** [every card on a made-up home](https://j0sp0r.github.io/m3-cards/), with
 simulated values, scenarios and a phone view, in the browser. Nothing to install,
@@ -228,7 +228,7 @@ card links to its own page with the full documentation.
 | [Departures](cards/departures-card.md) | `m3-departures-card` | Live public-transport departures from any transit integration, with line colours, delays, platforms and when to leave |
 | [Pet](cards/pet-card.md) | `m3-pet-card` | Looking after a cat, a dog or any pet — today's feedings, daily chores as rings, occasional ones as bars, the food stock, and notifications set up in the editor |
 | [Plants](cards/plant-card.md) | `m3-plant-card` | Soil moisture of every plant, the thirstiest on top, with how long each has been dry |
-| [Notifications](cards/notification-card.md) | `m3-notification-card` | Persistent Home Assistant notifications in the dashboard |
+| [Notifications](cards/notification-card.md) | `m3-notification-card` | Persistent Home Assistant notifications displayed directly in a dashboard |
 
 ### 🛠️ System & maintenance
 
@@ -753,6 +753,10 @@ Hourly electricity prices as a chart, the current level and the cheapest window 
 ### M3 Plant Card
 
 Soil moisture of every plant, the thirstiest on top, with how long each has been dry → [Documentation](cards/plant-card.md)
+
+### M3 Notification Card
+
+Persistent Home Assistant notifications displayed directly in a dashboard → [Documentation](cards/notification-card.md)
 
 ## Development
 

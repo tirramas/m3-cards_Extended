@@ -158,6 +158,8 @@ export const NO_DETAIL_CARDS: ReadonlySet<string> = new Set([
   "m3-search-card",
   // Its chips pick the curve in focus; nothing on it opens an entity.
   "m3-multi-graph-card",
+  // Displays persistent notifications; it does not open entity details.
+  "m3-notification-card",
   "m3-humidifier-card",
   // Holds other cards; each of them opens its own details.
   "m3-popup-card",
