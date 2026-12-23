@@ -48,6 +48,7 @@ body:
         - NAS (m3-nas-card)
         - Nav (m3-nav-card)
         - Network (m3-network-card)
+        - Notifications (m3-notification-card)
         - Occupancy (m3-occupancy-card)
         - Openings (m3-openings-card)
         - Pet (m3-pet-card)
