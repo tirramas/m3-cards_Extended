@@ -3923,6 +3923,31 @@ export interface M3HumidifierCardConfig extends StateShapeConfig, Omit<CardFoldC
   card_version?: string;
 }
 
+/** Compact companion to the full humidifier card. */
+export interface M3HumidifierCardMiniConfig {
+  type: string;
+  entity: string;
+  name?: string;
+  icon?: string;
+  fan_entity?: string;
+  tank_entity?: string;
+  humidity_step?: number;
+  min_humidity?: number;
+  max_humidity?: number;
+  controls?: HumidifierChipConfig[];
+  sensors?: HumidifierChipConfig[];
+  glass_background?: boolean;
+  active_fill?: boolean;
+  accent_color?: string;
+  text_color?: string;
+  secondary_text_color?: string;
+  card_background?: string;
+  radius?: number;
+  corners?: CornerRadiusConfig;
+  animation?: "auto" | "on" | "off";
+  card_version?: string;
+}
+
 // ---- m3-calendar-card -----------------------------------------------------
 
 export interface CalendarSourceConfig {
