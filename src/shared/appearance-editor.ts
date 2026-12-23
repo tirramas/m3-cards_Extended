@@ -161,6 +161,7 @@ export const NO_DETAIL_CARDS: ReadonlySet<string> = new Set([
   // Displays persistent notifications; it does not open entity details.
   "m3-notification-card",
   "m3-humidifier-card",
+  "m3-humidifier-card-mini",
   // Holds other cards; each of them opens its own details.
   "m3-popup-card",
   "m3-progress-card",
