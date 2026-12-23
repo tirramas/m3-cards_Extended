@@ -3262,6 +3262,7 @@ export type M3CardConfig =
   | M3DetailCardConfig
   | M3ClimateCardConfig
   | M3ClimateCardMiniConfig
+  | M3HumidifierCardMiniConfig
   | M3ButtonCardConfig
   | M3ProgressCardConfig
   | M3EnergyCardConfig
@@ -3860,6 +3861,8 @@ export interface HumidifierChipConfig {
 /** The blocks the card can draw, in the order they should appear. */
 export type HumidifierBlock = "slider" | "modes" | "fan" | "chips";
 
+export interface M3HumidifierCardMiniConfig extends Omit<M3HumidifierCardConfig, "type">, DetailModeConfig { type: string; }
+
 export interface M3HumidifierCardConfig extends StateShapeConfig, Omit<CardFoldConfig, "animation"> {
   type: string;
   /**
@@ -3873,6 +3876,9 @@ export interface M3HumidifierCardConfig extends StateShapeConfig, Omit<CardFoldC
   icon?: string;
   /** Overrides the device_class, which decides wording and the default icon. */
   device_kind?: "humidifier" | "dehumidifier";
+
+  /** Optional room temperature sensor shown in the status line. */
+  temperature_sensor?: string;
 
   /** Where the readings come from when `entity` does not carry them. */
   current_entity?: string;
