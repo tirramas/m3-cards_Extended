@@ -174,7 +174,7 @@ export class M3NotificationCard extends LitElement implements LovelaceCard {
     .header { display: flex; align-items: center; gap: 12px; padding: 16px; }
     .header ha-icon { color: var(--state-icon-color, var(--primary-color)); }
     .heading { flex: 1; font-size: 1.05rem; font-weight: 600; color: var(--primary-text-color); }
-    .count { min-width: 24px; padding: 2px 7px; border-radius: 999px; text-align: center; font-size: 12px; background: var(--二, var(--secondary-background-color)); color: var(--primary-text-color); }
+    .count { min-width: 24px; padding: 2px 7px; border-radius: 999px; text-align: center; font-size: 12px; background: var(--secondary-background-color); color: var(--primary-text-color); }
     button { border: 0; background: transparent; color: var(--secondary-text-color); cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; }
     button:hover { background: var(--secondary-background-color); color: var(--primary-text-color); }
     .content { padding: 0 16px 12px; }
@@ -190,9 +190,10 @@ export class M3NotificationCard extends LitElement implements LovelaceCard {
   `;
 }
 
-window.customCards = window.customCards || [];
-if (!window.customCards.some((card) => card.type === "m3-notification-card")) {
-  window.customCards.push({
+const cardWindow = window as Window & { customCards?: Array<Record<string, unknown>> };
+cardWindow.customCards = cardWindow.customCards ?? [];
+if (!cardWindow.customCards.some((card) => card.type === "m3-notification-card")) {
+  cardWindow.customCards.push({
     type: "m3-notification-card",
     name: "M3 Notification Card",
     description: "Displays Home Assistant persistent notifications in an M3-styled dashboard card.",
