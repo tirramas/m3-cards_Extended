@@ -228,6 +228,7 @@ card links to its own page with the full documentation.
 | [Departures](cards/departures-card.md) | `m3-departures-card` | Live public-transport departures from any transit integration, with line colours, delays, platforms and when to leave |
 | [Pet](cards/pet-card.md) | `m3-pet-card` | Looking after a cat, a dog or any pet — today's feedings, daily chores as rings, occasional ones as bars, the food stock, and notifications set up in the editor |
 | [Plants](cards/plant-card.md) | `m3-plant-card` | Soil moisture of every plant, the thirstiest on top, with how long each has been dry |
+| [Notifications](cards/notification-card.md) | `m3-notification-card` | Persistent Home Assistant notifications in the dashboard |
 
 ### 🛠️ System & maintenance
 
