@@ -1,6 +1,13 @@
 import { LitElement, css, html, nothing } from "lit";
 import { customElement, property, state } from "lit/decorators.js";
 import type { HomeAssistant, LovelaceCard, LovelaceGridOptions } from "./types";
+import { CARD_VERSION } from "./const";
+
+console.info(
+  `%c M3-NOTIFICATION-CARD %c v${CARD_VERSION} `,
+  "color: #222; background: #8ab4f8; font-weight: 700; border-radius: 4px 0 0 4px;",
+  "color: #8ab4f8; background: #222; font-weight: 700; border-radius: 0 4px 4px 0;",
+);
 
 interface PersistentNotification {
   notification_id: string;
